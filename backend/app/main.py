@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -47,6 +48,12 @@ app.add_middleware(
 )
 
 app.include_router(api_router)
+
+
+if os.environ.get("VERCEL"):
+    init_db()
+    with SessionLocal() as _db:
+        seed_database(_db, force_reset=False)
 
 
 @app.get("/")
