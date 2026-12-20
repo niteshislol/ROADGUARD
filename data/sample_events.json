@@ -1,0 +1,38 @@
+{
+  "dataset_notice": "SYNTHETIC / DEMO DATA — deterministic seed sample for ROADGUARD AI proof of concept. No real road detections, ANPR, or personal data.",
+  "worked_example": {
+    "segment_id": "seg-village-xing",
+    "segment_name": "Kaveri Village Crossing",
+    "speed_kmh": 78.0,
+    "speed_limit_kmh": 40.0,
+    "geometry_type": "village_crossing",
+    "geometry_risk_g": 60.0,
+    "visibility_pct": 20.0,
+    "visibility_risk_v": 80.0,
+    "pedestrian_present": true,
+    "vru_risk_p": 100.0,
+    "near_miss_count": 2,
+    "history_risk_h": 66.7,
+    "speed_risk_s": 100.0,
+    "weighted_contributions": {
+      "speed": 30.0,
+      "geometry": 15.0,
+      "visibility": 12.0,
+      "vru": 15.0,
+      "history": 10.0
+    },
+    "total_risk_score": 82.0,
+    "risk_label": "HIGH RISK",
+    "alert_level": 3,
+    "level_2_active": true,
+    "note": "Illustrative prototype score (0-100), not a scientifically validated crash probability."
+  },
+  "sample_segments": [
+    { "id": "seg-village-xing", "name": "Kaveri Village Crossing", "geometry_type": "village_crossing", "speed_limit_kmh": 40, "illustrative_lat": 18.618, "illustrative_lng": 73.762 },
+    { "id": "seg-blind-curve", "name": "Nandi Bend Blind Curve", "geometry_type": "blind_curve", "speed_limit_kmh": 35, "illustrative_lat": 18.634, "illustrative_lng": 73.788 },
+    { "id": "seg-highway-straight", "name": "Tala Highway Straight", "geometry_type": "straight", "speed_limit_kmh": 60, "illustrative_lat": 18.604, "illustrative_lng": 73.738 },
+    { "id": "seg-steep-descent", "name": "Banyan Ghat Steep Descent", "geometry_type": "steep_descent", "speed_limit_kmh": 40, "illustrative_lat": 18.647, "illustrative_lng": 73.814 },
+    { "id": "seg-canal-crossing", "name": "Devpur Canal Crossing", "geometry_type": "village_crossing", "speed_limit_kmh": 40, "illustrative_lat": 18.624, "illustrative_lng": 73.802 },
+    { "id": "seg-north-bridge", "name": "Suryapur Culvert Bend", "geometry_type": "blind_curve", "speed_limit_kmh": 30, "illustrative_lat": 18.640, "illustrative_lng": 73.752 }
+  ]
+}

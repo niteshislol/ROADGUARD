@@ -1,0 +1,18 @@
+{
+  "dataset_notice": "SYNTHETIC / DEMO DATA — simulated cohorts for software demonstration only. NOT field evidence and cannot support real crash-reduction claims.",
+  "formula": "percent_change = ((intervention_metric - baseline_metric) / baseline_metric) * 100",
+  "cohorts": {
+    "seg-village-xing": {
+      "baseline_warnings_off": [54, 62, 58, 67, 71, 63, 59, 66, 74, 60, 56, 68, 64, 72, 57, 61, 69, 55, 76, 65, 62, 70, 58, 64],
+      "intervention_warnings_on": [41, 44, 39, 46, 48, 42, 38, 45, 51, 40, 39, 47, 43, 49, 37, 42, 46, 38, 52, 44, 41, 45, 40, 43]
+    },
+    "seg-blind-curve": {
+      "baseline_warnings_off": [49, 54, 52, 58, 61, 55, 50, 57, 63, 53, 48, 59, 56, 60, 51, 54, 58, 47, 62, 55],
+      "intervention_warnings_on": [36, 39, 34, 41, 43, 37, 35, 40, 44, 38, 34, 41, 39, 42, 35, 37, 40, 33, 43, 38]
+    },
+    "seg-steep-descent": {
+      "baseline_warnings_off": [52, 57, 60, 55, 64, 58, 53, 61, 66, 56, 54, 59, 62, 57, 51, 60],
+      "intervention_warnings_on": [42, 45, 47, 43, 49, 44, 40, 46, 50, 43, 41, 45, 47, 44, 40, 46]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  /* Typography — offline-bundled IBM Plex family */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Command-centre surface & ink palette */
+  --color-navy-950: #091526;
+  --color-navy-900: #0f1f38;
+  --color-navy-800: #182c4d;
+  --color-navy-700: #23406e;
+
+  --color-canvas: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+
+  --color-ink: #0f172a;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748b;
+
+  /* Primary actions */
+  --color-action: #1d4ed8;
+  --color-action-hover: #1e40af;
+  --color-action-soft: #eff6ff;
+
+  /* Semantic risk ladder */
+  --color-healthy: #15803d;
+  --color-healthy-bg: #dcfce7;
+  --color-advisory: #b45309;
+  --color-advisory-bg: #fef3c7;
+  --color-alarm: #c2410c;
+  --color-alarm-bg: #ffedd5;
+  --color-escalation: #b91c1c;
+  --color-escalation-bg: #fee2e2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion support (both OS preference and in-app toggle) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Subtle LED matrix board texture */
+.led-matrix-bg {
+  background-color: #0b111b;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+@keyframes strobe-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 18px rgba(249, 115, 22, 0.9); }
+  50% { opacity: 0.3; box-shadow: 0 0 4px rgba(249, 115, 22, 0.25); }
+}
+
+.animate-strobe {
+  animation: strobe-pulse 0.75s ease-in-out infinite;
+}
+
+/* Print-friendly evidence report */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+/* Keep Leaflet z-index below drawers/modals */
+.leaflet-container {
+  z-index: 1;
+  font-family: var(--font-sans);
+}
